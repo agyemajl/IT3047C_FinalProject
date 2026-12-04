@@ -34,10 +34,10 @@ namespace IT3047C_FinalProject.Migrations
                 new TeamMember
                 {
                     Id = 3,
-                    Name = "",
-                    MNumber = "",
-                    Email ="",
-                    GitHubUsername = ""
+                    Name = "Josh Blank",
+                    MNumber = "M16228800",
+                    Email ="blankju@mail.uc.edu",
+                    GitHubUsername = "youseejosh"
                 }
             );
             //modelBuilder.Entity<Game>().HasData();
