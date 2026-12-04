@@ -20,14 +20,14 @@ namespace IT3047C_FinalProject.Controllers
             return View(games);
         }
 
-        // Display the Create page
+        
         [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
 
-        // Save the new game
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Game game)
