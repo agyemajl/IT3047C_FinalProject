@@ -26,10 +26,10 @@ namespace IT3047C_FinalProject.Migrations
                 new TeamMember
                 {
                     Id = 2,
-                    Name = "",
-                    MNumber = "",
-                    Email ="",
-                    GitHubUsername = ""
+                    Name = "Joel Agyeman",
+                    MNumber = "M16458788",
+                    Email ="agyemajl@mail.uc.edu",
+                    GitHubUsername = "agyemajl"
                 },
                 new TeamMember
                 {
