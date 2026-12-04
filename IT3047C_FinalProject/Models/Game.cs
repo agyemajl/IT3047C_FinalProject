@@ -1,8 +1,20 @@
-using System;
 
-namespace IT3047C_FinalProject.Models;
+using System.ComponentModel.DataAnnotations;
 
-public class Game
+namespace IT3047C_FinalProject.Models
 {
+    public class Game
+    {
+        public int Id { get; set; }
 
+        [Required]
+        public string Title { get; set; } = "";
+
+        public string Genre { get; set; } = "";
+
+        public string Platform { get; set; } = "";
+
+        public int ReleaseYear { get; set; }
+    }
 }
+
