@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace IT3047C_FinalProject.Models;
 
@@ -24,6 +26,8 @@ public class TeamMemberBio
     [Required]
     public List<Game> FavoriteGames { get; set; } = [];
 
+    [BindNever]
+    [ValidateNever]
     public TeamMember TeamMember { get; set; } = null!;
 
     [NotMapped]
