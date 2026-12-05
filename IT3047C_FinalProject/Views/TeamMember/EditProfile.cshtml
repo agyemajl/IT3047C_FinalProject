@@ -1,0 +1,67 @@
+@model TeamMemberBio
+@{
+    ViewData["Title"] = Model.HasProfile ? "Edit Profile" : "Set Up Profile";
+}
+
+<h1 class="mb-3">@(Model.HasProfile ? $"Edit {Model.TeamMember.Name}'s Profile" : $"Set Up {Model.TeamMember.Name}'s Profile")</h1>
+
+@if (!Model.HasProfile)
+{
+    <div class="alert alert-info" role="status">
+        This team member doesn't have a profile yet. Add their details below.
+    </div>
+}
+
+<form asp-action="SaveProfile" asp-route-id="@Model.TeamMemberId" method="post">
+    <input asp-for="TeamMemberId" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="CollegeMajor" class="form-label"></label>
+        <input asp-for="CollegeMajor" class="form-control" />
+        <span asp-validation-for="CollegeMajor" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" type="number" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" type="number" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <fieldset class="mb-3">
+        <legend class="col-form-label">Favorite games</legend>
+        @if (Model.AvailableGames.Count == 0)
+        {
+            <p>No games are available yet. <a asp-controller="Game" asp-action="Create">Add a game</a> before selecting favorites.</p>
+        }
+        else
+        {
+            @foreach (var game in Model.AvailableGames)
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="SelectedFavoriteGameIds"
+                           value="@game.Id"
+                           id="favorite-game-@game.Id"
+                           checked="@Model.SelectedFavoriteGameIds.Contains(game.Id)" />
+                    <label class="form-check-label" for="favorite-game-@game.Id">
+                        @game.Title (@game.Platform)
+                    </label>
+                </div>
+            }
+        }
+        <span asp-validation-for="SelectedFavoriteGameIds" class="text-danger"></span>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">
+        @(Model.HasProfile ? "Save changes" : "Create profile")
+    </button>
+    <a asp-action="Profile" asp-route-id="@Model.TeamMemberId" class="btn btn-outline-secondary">Cancel</a>
+</form>

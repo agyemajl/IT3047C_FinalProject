@@ -16,4 +16,6 @@ public class TeamMember
     public string? Email { get; set; }
 
     public string? GitHubUsername { get; set; }
+
+    public TeamMemberBio? Bio { get; set; }
 }

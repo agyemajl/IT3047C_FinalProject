@@ -8,11 +8,30 @@ namespace IT3047C_FinalProject.Migrations
         public Team10Context(DbContextOptions<Team10Context> options) : base(options) { }
 
         public DbSet<TeamMember> TeamMembers { get; set; }
-        //public DbSet<Game> Games { get; set; }
+        public DbSet<TeamMemberBio> TeamMemberBios { get; set; }
+        public DbSet<Game> VideoGames { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<TeamMemberBio>()
+                .HasOne(bio => bio.TeamMember)
+                .WithOne(teamMember => teamMember.Bio)
+                .HasForeignKey<TeamMemberBio>(bio => bio.TeamMemberId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Add TeamMemberBio seed records here when profile data is available.
+            modelBuilder.Entity<TeamMemberBio>().HasData(
+                new
+                {
+                    Id = 1,
+                    TeamMemberId = 1,
+                    CollegeMajor = "IT Software Development",
+                    Year = 4,
+                    Age = 22
+                }
+            );
 
             modelBuilder.Entity<TeamMember>().HasData(
                 new TeamMember

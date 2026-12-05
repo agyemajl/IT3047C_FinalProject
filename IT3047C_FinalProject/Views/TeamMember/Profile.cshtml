@@ -1,0 +1,79 @@
+@model TeamMemberBio
+@{
+    ViewData["Title"] = $"{Model.TeamMember.Name}'s Profile";
+}
+
+<h1 class="mb-3">@Model.TeamMember.Name's Profile</h1>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">
+        @successMessage
+    </div>
+}
+
+@if (Model.HasProfile)
+{
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5 card-title">About</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">College major</dt>
+                    <dd class="col-sm-9">@(Model.CollegeMajor ?? "Not set")</dd>
+
+                <dt class="col-sm-3">Year</dt>
+                <dd class="col-sm-9">@(Model.Year?.ToString() ?? "Not set")</dd>
+
+                <dt class="col-sm-3">Age</dt>
+                <dd class="col-sm-9">@(Model.Age?.ToString() ?? "Not set")</dd>
+            </dl>
+        </div>
+    </section>
+}
+else
+{
+    <div class="alert alert-info" role="status">
+        This team member doesn't have a profile yet. Set one up to share their information and favorite games.
+    </div>
+}
+
+<h2 class="h4">Favorite games</h2>
+<div class="table-responsive mb-3">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Genre</th>
+                <th scope="col">Platform</th>
+                <th scope="col">Release year</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.FavoriteGames.Count == 0)
+            {
+                <tr>
+                    <td colspan="4" class="text-center">No favorite games added yet.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var game in Model.FavoriteGames.OrderBy(game => game.Title))
+                {
+                    <tr>
+                        <td>@game.Title</td>
+                        <td>@game.Genre</td>
+                        <td>@game.Platform</td>
+                        <td>@game.ReleaseYear</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="EditProfile"
+   asp-route-id="@Model.TeamMemberId"
+   class="btn btn-primary">
+    @(Model.HasProfile ? "Edit profile" : "Set up profile")
+</a>
+<a asp-action="GetTeamMembers" class="btn btn-outline-secondary">Back to team</a>
